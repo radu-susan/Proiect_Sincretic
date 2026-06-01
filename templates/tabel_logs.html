@@ -1,0 +1,30 @@
+<h4>Ultimele mesaje primite</h4>
+<ul>
+    {% for idx, mesaj in date.istoric_mesaje.items() %}
+        <li><strong>Slot {{ idx }}:</strong> {{ mesaj }}</li>
+    {% else %}
+        <li>Niciun mesaj salvat. Apasă Sincronizare.</li>
+    {% endfor %}
+</ul>
+
+<h4>Istoric Inundații</h4>
+<table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+    <tr>
+        <th>Slot Memorie</th>
+        <th>Timestamp Inundație</th>
+        <th>Acțiune</th>
+    </tr>
+    {% for idx, timp in date.istoric_inundatii.items() %}
+    <tr>
+        <td>{{ idx }}</td>
+        <td>{{ timp }}</td>
+        <td>
+            <button hx-post="/api/delete_flood/{{ idx }}" hx-swap="none" class="btn btn-off" style="padding: 5px 10px; font-size: 12px;">Șterge</button>
+        </td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="3">Nicio inundație înregistrată.</td>
+    </tr>
+    {% endfor %}
+</table>

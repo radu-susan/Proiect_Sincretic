@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:hx-on="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Proiect Sincretic</title>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f9;}
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 600px; margin: auto; }
+        .btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; color: white; font-weight: bold; }
+        .btn-on { background-color: #28a745; }
+        .btn-off { background-color: #dc3545; }
+        .btn-blue { background-color: #007bff; }
+        .btn-info { background-color: #17a2b8; margin-bottom: 15px; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #007bff; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Control Sistem IoT</h2>
+
+    <div id="status-container" hx-get="/status_component" hx-trigger="every 2s" hx-swap="innerHTML">
+        {% include 'tabel_status.html' %}
+    </div>
+
+    <hr>
+    <h3>Control LED</h3>
+    <form hx-post="/api/led" hx-swap="none">
+        <button type="submit" name="actiune" value="ON" class="btn btn-on">Aprinde LED</button>
+        <button type="submit" name="actiune" value="OFF" class="btn btn-off">Stinge LED</button>
+    </form>
+
+    <hr>
+    <h3>Trimite Mesaj în EEPROM</h3>
+    <form hx-post="/api/mesaj" hx-swap="none" hx-on::after-request="this.reset()">
+        <input type="text" name="mesaj" placeholder="Scrie un mesaj max 20 car." maxlength="20" required style="padding: 10px; width: 60%; border-radius: 4px; border: 1px solid #ccc;">
+        <button type="submit" class="btn btn-blue">Trimite Cloud -> MCU</button>
+    </form>
+
+    <hr>
+    <h3>Memorie EEPROM</h3>
+    <button hx-post="/api/sync" hx-swap="none" class="btn btn-info">Sincronizează Datele</button>
+
+    <div id="logs-container" hx-get="/logs_component" hx-trigger="every 2s" hx-swap="innerHTML">
+        {% include 'tabel_logs.html' %}
+    </div>
+</div>
+
+</body>
+</html>
